@@ -1,0 +1,40 @@
+# VISUAL STUDIO
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# VISUAL STUDIO CODE
+.vscode/
+
+# PYTHON
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# SEGURIDAD Y CREDENCIALES
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.Local.json
+*.pem
+*.key
+*.pfx
+
+# RESPALDOS Y DISTRIBUCION
+05_Respaldos/
+06_Distribucion/
+*.bak
+*.exe
+*.dll
+*.msi
+
+# ARCHIVOS TEMPORALES
+*.tmp
+*.log
+*.mwb.bak
+Thumbs.db
+Desktop.ini

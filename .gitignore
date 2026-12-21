@@ -1,0 +1,22 @@
+# --- Respaldos de base de datos: contienen datos, NO se suben ---
+05_Respaldos/*
+!05_Respaldos/.gitkeep
+
+# --- Ejecutables e instaladores: se publican en GitHub Releases ---
+06_Distribucion/*
+!06_Distribucion/.gitkeep
+
+# --- Visual Studio / .NET (se completa en la Etapa 02) ---
+.vs/
+bin/
+obj/
+*.user
+
+# --- Python (Etapa 03) ---
+.venv/
+__pycache__/
+.env
+
+# --- Workbench: archivos temporales ---
+*.mwb.bak
+*.mwb.beforeMigration

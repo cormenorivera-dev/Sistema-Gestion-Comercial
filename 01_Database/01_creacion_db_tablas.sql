@@ -7,7 +7,6 @@
 -- Es seguro volver a ejecutarlo: no borra nada (usa IF NOT EXISTS).
 -- Para cambiar una tabla ya creada, usa un script de modificación (ALTER).
 -- =====================================================================
-
 CREATE DATABASE IF NOT EXISTS gestion_comercial
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_0900_ai_ci;

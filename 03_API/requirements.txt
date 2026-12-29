@@ -1,0 +1,7 @@
+# Dependencias de la API del SGC
+# Instalar con:  pip install -r requirements.txt
+fastapi>=0.168,<1.0
+uvicorn[standard]>=0.58
+PyMySQL>=1.2
+cryptography>=51      # requerido por PyMySQL para el login de MySQL 8+ (caching_sha2_password)
+python-dotenv>=1.2

@@ -16,7 +16,7 @@ public sealed class FrmModulo : Form
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
 
-        Text = $"SIST. GEST. COM. - {titulo}";
+        Text = $"Sistema de Gestión Comercial - {titulo}";
         ClientSize = new Size(1000, 640);
         MinimumSize = new Size(800, 560);
         StartPosition = FormStartPosition.CenterParent;

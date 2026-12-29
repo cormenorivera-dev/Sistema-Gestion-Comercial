@@ -23,7 +23,7 @@ public sealed class FrmMenuEmpleado : Form, IVentanaSesion
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
 
-        Text = $"SIST. GEST. COM. - {Sesion.Nombre}";
+        Text = $"Sistema de Gestión Comercial - {Sesion.Nombre}";
         // Alto según la cantidad de botones: encabezado + botones + cerrar sesión + pie
         ClientSize = new Size(520, 96 + 40 + modulos.Count * AltoBoton + 70 + 28);
         FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -54,11 +54,11 @@ public sealed class FrmMenuEmpleado : Form, IVentanaSesion
         };
         var titulo = new Label
         {
-            Text = "SIST. GEST. COM.",
+            Text = "Sistema de Gestión Comercial",
             Dock = DockStyle.Top,
             Height = 42,
             ForeColor = Color.White,
-            Font = new Font("Segoe UI Semibold", 20F)
+            Font = new Font("Segoe UI Semibold", 18F)
         };
         panel.Controls.Add(usuario);
         panel.Controls.Add(titulo);

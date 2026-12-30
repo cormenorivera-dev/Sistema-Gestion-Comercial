@@ -1,4 +1,5 @@
 using SGC.Desktop.Config;
+using SGC.Desktop.Controles;
 using SGC.Desktop.Modulos;
 using SGC.Desktop.Theme;
 
@@ -73,6 +74,9 @@ public sealed class FrmPrincipal : Form, IVentanaSesion
             Text = $"{Sesion.Nombre} ({rol})",
             Dock = DockStyle.Right, Width = 320, ForeColor = Tema.LateralTexto, Font = Tema.Pequena, TextAlign = ContentAlignment.MiddleRight
         };
+        var indicador = new IndicadorApi { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter };
+
+        panel.Controls.Add(indicador); // Fill primero
         panel.Controls.Add(izquierda);
         panel.Controls.Add(derecha);
         return panel;
@@ -204,10 +208,10 @@ public sealed class FrmPrincipal : Form, IVentanaSesion
         Control modulo = clave switch
         {
             "inicio" => new UcInicio(Navegar),
-            "proveedores" => CrearEnConstruccion(Permisos.Proveedores),
-            "cartola" => CrearEnConstruccion(Permisos.Cartola),
-            "inventario" => CrearEnConstruccion(Permisos.Articulos),
-            "configuracion" => new UcEnConstruccion("Configuración", $"Dirección de la API: {AppConfig.Actual.ApiBaseUrl}", "Etapa 04 · Integración"),
+            "proveedores" => new UcVistaPrevia(Permisos.Proveedores),
+            "cartola" => new UcVistaPrevia(Permisos.Cartola),
+            "inventario" => new UcVistaPrevia(Permisos.Articulos),
+            "configuracion" => new UcConfiguracion(),
             _ => new UcEnConstruccion("Módulo", "Módulo no disponible", "Pendiente")
         };
 
@@ -223,9 +227,6 @@ public sealed class FrmPrincipal : Form, IVentanaSesion
         moduloActual = clave;
         MarcarSeleccion(clave);
     }
-
-    private static UcEnConstruccion CrearEnConstruccion(ModuloInfo info) =>
-        new(info.Titulo, info.Descripcion, "Etapa 05 · Mantenedores");
 
     private void MarcarSeleccion(string clave)
     {

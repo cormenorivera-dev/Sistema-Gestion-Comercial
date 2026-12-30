@@ -1,4 +1,5 @@
 using SGC.Desktop.Config;
+using SGC.Desktop.Controles;
 using SGC.Desktop.Modulos;
 using SGC.Desktop.Theme;
 
@@ -129,14 +130,16 @@ public sealed class FrmMenuEmpleado : Form, IVentanaSesion
             Text = $"SGC v{AppConfig.Version} | {AppConfig.Actual.Entorno}",
             Dock = DockStyle.Left, Width = 240, ForeColor = Tema.LateralTexto, Font = Tema.Pequena, TextAlign = ContentAlignment.MiddleLeft
         };
+        var indicador = new IndicadorApi { Dock = DockStyle.Right, Width = 200, TextAlign = ContentAlignment.MiddleRight };
         panel.Controls.Add(izquierda);
+        panel.Controls.Add(indicador);
         return panel;
     }
 
     private void AbrirModulo(ModuloInfo modulo)
     {
-        // En la Etapa 05 aquí se abrirá la pantalla real del módulo
-        var contenido = new UcEnConstruccion(modulo.Titulo, modulo.Descripcion, "Etapa 05 · Mantenedores");
+        // Etapa 04: vista previa con datos reales. En la Etapa 05, la pantalla real del módulo
+        var contenido = new UcVistaPrevia(modulo);
         using var ventana = new FrmModulo(modulo.Titulo, contenido);
         ventana.ShowDialog(this);
     }
